@@ -1,0 +1,165 @@
+/* Fundo e Estilo Geral */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f7f2fc;
+  color: #3f3150;
+}
+
+/* Container Principal Centralizado */
+.main-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Botões para trocar de aba */
+.tab-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tab-buttons button {
+  padding: 10px 20px;
+  border: 2px solid #7952a8;
+  background: transparent;
+  color: #7952a8;
+  font-weight: bold;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.tab-buttons button.active,
+.tab-buttons button:hover {
+  background: #7952a8;
+  color: white;
+}
+
+/* Card Principal Branco */
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(100, 60, 140, 0.15);
+  text-align: center;
+  max-width: 360px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+h2 {
+  font-size: 24px;
+  color: #7045a0;
+  margin-bottom: 15px;
+}
+
+h3 {
+  font-size: 20px;
+  color: #4b3560;
+  margin: 10px 0 5px 0;
+}
+
+/* Foto do Usuário */
+.profile-img {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 4px solid #7952a8;
+  box-shadow: 0 8px 25px rgba(100, 60, 140, 0.2);
+}
+
+.date-text {
+  font-size: 13px;
+  color: #887799;
+  margin-bottom: 10px;
+}
+
+.bio {
+  font-style: italic;
+  color: #665572;
+  margin: 12px 0;
+}
+
+/* Caixinhas de Estatísticas */
+.stats-container {
+  display: flex;
+  justify-content: space-around;
+  margin: 20px 0;
+}
+
+.stat-box {
+  background: #f0e8f8;
+  padding: 10px;
+  border-radius: 12px;
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-box span {
+  font-size: 12px;
+  color: #665572;
+}
+
+.stat-box strong {
+  font-size: 18px;
+  color: #7045a0;
+}
+
+/* Botão Link do GitHub */
+.btn-github {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 12px 22px;
+  background: #7952a8;
+  color: white;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-github:hover {
+  background: #603c87;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(100, 60, 140, 0.25);
+}
+
+/* Caixa Sobreposta da Print (Efeito Flutuante) */
+.print-section {
+  margin-top: 20px;
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid #e2d8ee;
+  box-shadow: 0 12px 28px rgba(100, 60, 140, 0.18);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.print-section:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(100, 60, 140, 0.25);
+}
+
+.print-img {
+  width: 100%;
+  display: block;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.print-caption {
+  font-size: 13px;
+  color: #665572;
+  margin-top: 10px;
+  font-weight: bold;
+}
