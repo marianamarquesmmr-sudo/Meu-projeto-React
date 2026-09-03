@@ -14,7 +14,9 @@ export default function UserList() {
     fetch(`https://api.github.com/users/${username}`)
       .then((response) => response.json())
       .then((data) => setUser(data))
-      .catch((error) => console.error("Erro ao buscar usuário:", error));
+      .catch((error) =>
+        console.error("Erro ao buscar usuário:", error)
+      );
 
     // 2. Busca lista de repositórios reais do usuário
     fetch(`https://api.github.com/users/${username}/repos?sort=updated`)
@@ -23,6 +25,7 @@ export default function UserList() {
         if (Array.isArray(data)) {
           setRepos(data);
         }
+
         setLoadingRepos(false);
       })
       .catch((error) => {
@@ -38,6 +41,7 @@ export default function UserList() {
 
   return (
     <div className="main-container">
+
       {/* Botões das Abas */}
       <div className="tab-buttons">
         <button
@@ -46,11 +50,12 @@ export default function UserList() {
         >
           Perfil GitHub
         </button>
+
         <button
           className={activeTab === "prints" ? "active" : ""}
           onClick={() => setActiveTab("prints")}
         >
-          Prints & Informações
+          Meus projetos
         </button>
       </div>
 
@@ -58,6 +63,7 @@ export default function UserList() {
       {activeTab === "perfil" && (
         <div className="card">
           <h2>Meu GitHub</h2>
+
           {user && (
             <div>
               <img
@@ -65,13 +71,19 @@ export default function UserList() {
                 alt={user.login}
                 className="profile-img"
               />
+
               <h3>{user.name || user.login}</h3>
+
               <p className="date-text">
                 Criado em: {formatDate(user.created_at)}
               </p>
+
               <p>Usuário: {user.login}</p>
+
               <p className="bio">
-                {user.bio ? user.bio : "Nenhuma biografia informada."}
+                {user.bio
+                  ? user.bio
+                  : "Nenhuma biografia informada."}
               </p>
 
               <div className="stats-container">
@@ -79,6 +91,7 @@ export default function UserList() {
                   <span>Seguidores</span>
                   <strong>{user.followers}</strong>
                 </div>
+
                 <div className="stat-box">
                   <span>Repositórios</span>
                   <strong>{user.public_repos}</strong>
@@ -98,66 +111,70 @@ export default function UserList() {
         </div>
       )}
 
-      {/* Aba 2: Repositórios Reais da API */}
+      {/* Aba 2: Repositórios */}
       {activeTab === "prints" && (
         <div className="card">
-          <h2>Galeria e Informações</h2>
-          <p>Confira abaixo o registro dos meus projetos:</p>
+          <h2>Meus projetos</h2>
 
-          {loadingRepos && <p>Carregando repositórios...</p>}
+          <p>
+            Confira abaixo o registro dos meus projetos:
+          </p>
+
+          {loadingRepos && (
+            <p>Carregando repositórios...</p>
+          )}
 
           {!loadingRepos && repos.length === 0 && (
-            <p style={{ fontSize: "14px", color: "#9988aa", marginTop: "16px", fontStyle: "italic" }}>
-              Não há projeto no momento
+            <p
+              style={{
+                fontSize: "14px",
+                color: "#9988aa",
+                marginTop: "16px",
+                fontStyle: "italic",
+              }}
+            >
+              Não há projetos no momento.
             </p>
           )}
 
           {!loadingRepos &&
-            repos.map((repo) => {
-              // Verifica se o repositório tem link de deploy no campo homepage
-              const temProjetoPublicado = repo.homepage && repo.homepage.trim() !== "";
+            repos.map((repo) => (
+              <div
+                key={repo.id}
+                className="print-section"
+              >
+                <p className="print-caption">
+                  {repo.name}
+                </p>
 
-              return (
-                <div key={repo.id} className="print-section">
-                  <p className="print-caption">{repo.name}</p>
+                {repo.description && (
+                  <p
+                    style={{
+                      fontSize: "12px",
+                      color: "#666",
+                      marginBottom: "8px",
+                    }}
+                  >
+                    {repo.description}
+                  </p>
+                )}
 
-                  {repo.description && (
-                    <p style={{ fontSize: "12px", color: "#666", marginBottom: "8px" }}>
-                      {repo.description}
-                    </p>
-                  )}
-
-                  {/* Exibe o botão se tiver link de projeto publicado; caso contrário, exibe a mensagem */}
-                  {temProjetoPublicado ? (
-                    <a
-                      href={repo.homepage}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn-github"
-                      style={{
-                        marginTop: "8px",
-                        fontSize: "12px",
-                        padding: "8px 14px",
-                        display: "inline-block"
-                      }}
-                    >
-                      Acessar Projeto
-                    </a>
-                  ) : (
-                    <p
-                      style={{
-                        fontSize: "12px",
-                        color: "#9988aa",
-                        marginTop: "8px",
-                        fontStyle: "italic"
-                      }}
-                    >
-                      Não há projeto no momento
-                    </p>
-                  )}
-                </div>
-              );
-            })}
+                <a
+                  href={repo.html_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-github"
+                  style={{
+                    marginTop: "8px",
+                    fontSize: "12px",
+                    padding: "8px 14px",
+                    display: "inline-block",
+                  }}
+                >
+                  Ver projeto no GitHub
+                </a>
+              </div>
+            ))}
         </div>
       )}
     </div>
